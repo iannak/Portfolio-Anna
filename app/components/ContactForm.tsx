@@ -1,8 +1,8 @@
 "use client";
 
-import { useState } from "react";
 import type { Lang } from "../content";
 import Icon from "./Icon";
+import { FORM_ACTION, fieldClass, useFormspree } from "./useFormspree";
 
 const copy = {
   pt: {
@@ -27,49 +27,29 @@ const copy = {
   },
 };
 
-const field = "mt-1.5 block w-full rounded-lg border border-transparent bg-soft px-3.5 py-2.5 text-base font-normal text-ink transition focus:border-ink/50 focus:bg-card focus:outline-none focus:ring-3 focus:ring-ink/10";
-
 export default function ContactForm({ lang }: { lang: Lang }) {
-  const [status, setStatus] = useState<"idle" | "sending" | "success" | "error">("idle");
+  const { status, onSubmit } = useFormspree();
   const t = copy[lang];
 
-  // O Formspree usa o campo "email" como endereço de resposta.
-  async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    const form = event.currentTarget;
-    setStatus("sending");
-    try {
-      const response = await fetch(form.action, {
-        method: "POST",
-        body: new FormData(form),
-        headers: { Accept: "application/json" },
-      });
-      if (response.ok) form.reset();
-      setStatus(response.ok ? "success" : "error");
-    } catch {
-      setStatus("error");
-    }
-  }
-
   return (
-    <form action="https://formspree.io/f/mdkzwalv" method="POST" onSubmit={handleSubmit} className="relative space-y-4 text-sm font-medium">
+    <form action={FORM_ACTION} method="POST" onSubmit={onSubmit} className="relative space-y-4 text-sm font-medium">
       <div className="grid gap-4 lg:grid-cols-2">
         <label className="block">
           {t.name}
-          <input type="text" name="name" autoComplete="name" required className={field} />
+          <input type="text" name="name" autoComplete="name" required className={fieldClass} />
         </label>
         <label className="block">
           {t.email}
-          <input type="email" name="email" autoComplete="email" required className={field} />
+          <input type="email" name="email" autoComplete="email" required className={fieldClass} />
         </label>
       </div>
       <label className="block">
         {t.subject}
-        <input type="text" name="subject" required className={field} />
+        <input type="text" name="subject" required className={fieldClass} />
       </label>
       <label className="block">
         {t.message}
-        <textarea name="message" rows={5} required className={field} />
+        <textarea name="message" rows={5} required className={fieldClass} />
       </label>
       <button type="submit" disabled={status === "sending"} className="button solid w-full cursor-pointer disabled:cursor-wait disabled:opacity-60">
         <Icon name="send" className="size-4" />

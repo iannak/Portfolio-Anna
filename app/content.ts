@@ -42,6 +42,11 @@ export const ui = {
   experience: { pt: "Experiência", en: "Experience" },
   skills: { pt: "Competências", en: "Skills" },
   projects: { pt: "Projetos", en: "Projects" },
+  recommendations: { pt: "Recomendações", en: "Recommendations" },
+  recommendationsText: { pt: "Resumo do que colegas e lideranças escreveram sobre mim no LinkedIn.", en: "A summary of what colleagues and managers wrote about me on LinkedIn." },
+  readOnLinkedin: { pt: "Ler os textos completos no LinkedIn", en: "Read the full texts on LinkedIn" },
+  writeTitle: { pt: "Já trabalhou comigo? Deixe sua recomendação", en: "Have we worked together? Leave a recommendation" },
+  writeText: { pt: "Eu leio cada texto antes de publicar aqui.", en: "I read every text before publishing it here." },
   contact: { pt: "Contato", en: "Contact" },
   talk: { pt: "Fale comigo", en: "Get in touch" },
   current: { pt: "atual", en: "present" },
@@ -335,6 +340,70 @@ export const projects: { title: Text; text: Text; stack: string; repo: string; d
     stack: "TypeScript, Next.js, NestJS, Tailwind CSS",
     repo: "product-manager",
     icon: "layout",
+  },
+];
+
+/** Resumos das recomendações recebidas no LinkedIn, não são citações literais. */
+export const recommendations: { name: string; linkedin: string; relation: Text; year: number; summary: Text }[] = [
+  {
+    name: "Marcelo Bortolini",
+    linkedin: "https://www.linkedin.com/in/marcelo-bortolini/",
+    relation: { pt: "Liderou meu trabalho na Lighthouse", en: "Managed me at Lighthouse" },
+    year: 2024,
+    summary: {
+      pt: "Destaca a adaptação rápida a um cliente complexo, com várias tecnologias ao mesmo tempo, e gostaria de trabalhar comigo de novo.",
+      en: "Highlights how quickly I adapted to a complex client with several technologies at once, and would like to work with me again.",
+    },
+  },
+  {
+    name: "Eduardo Erlo",
+    linkedin: "https://www.linkedin.com/in/eduardoerlo/",
+    relation: { pt: "Tech lead do meu time na CloudValid.com", en: "My tech lead at CloudValid.com" },
+    year: 2024,
+    summary: {
+      pt: "Cita a facilidade para resolver problemas, a atualização técnica constante, o trabalho em equipe e a boa comunicação.",
+      en: "Mentions problem solving, keeping up with new technology, teamwork and clear communication.",
+    },
+  },
+  {
+    name: "Eduardo Maurício Dias",
+    linkedin: "https://www.linkedin.com/in/eduardo-mauricio-dias/",
+    relation: { pt: "Estudou comigo", en: "Studied with me" },
+    year: 2023,
+    summary: {
+      pt: "Recomenda meu trabalho em frontend, com ênfase em interfaces responsivas e no domínio do ecossistema JavaScript.",
+      en: "Recommends my frontend work, with emphasis on responsive interfaces and command of the JavaScript ecosystem.",
+    },
+  },
+  {
+    name: "Tiago Arruda",
+    linkedin: "https://www.linkedin.com/in/tiago-arruda-26a18321/",
+    relation: { pt: "Liderou meu trabalho na Infox", en: "Managed me at Infox" },
+    year: 2023,
+    summary: {
+      pt: "Elogia o equilíbrio entre habilidades técnicas e interpessoais, a abertura a feedback e a maturidade profissional.",
+      en: "Praises the balance of technical and people skills, openness to feedback and professional maturity.",
+    },
+  },
+  {
+    name: "Gustavo Antunes",
+    linkedin: "https://www.linkedin.com/in/gustavo-antunes-347853163/",
+    relation: { pt: "Trabalhou no mesmo time que eu", en: "Worked on the same team as me" },
+    year: 2023,
+    summary: {
+      pt: "Ressalta o cuidado com planejamento e qualidade de código, a proatividade e a contribuição para o bom clima do time.",
+      en: "Points to my care for planning and code quality, my initiative and my part in keeping the team atmosphere positive.",
+    },
+  },
+  {
+    name: "Emilio Simoni",
+    linkedin: "https://www.linkedin.com/in/emiliosimoni/",
+    relation: { pt: "Liderou meu trabalho na PSafe", en: "Managed me at PSafe" },
+    year: 2023,
+    summary: {
+      pt: "Conta que fui a principal responsável pelo frontend do sistema de gestão de ameaças, em React e Python, e valoriza a iniciativa e o compartilhamento de conhecimento.",
+      en: "Notes that I was the main person responsible for the frontend of the threat management system, in React and Python, and values my initiative and knowledge sharing.",
+    },
   },
 ];
 

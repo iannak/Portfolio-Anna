@@ -4,8 +4,9 @@ import ContactForm from "./ContactForm";
 import Effects from "./Effects";
 import Flag from "./Flag";
 import Icon, { type IconName } from "./Icon";
+import RecommendationForm from "./RecommendationForm";
 import ThemeToggle from "./ThemeToggle";
-import { contact, earlyCareer, education, jobs, otherContracts, period, projects, skills, stats, strengths, ui, type Lang } from "../content";
+import { contact, earlyCareer, education, jobs, otherContracts, period, projects, recommendations, skills, stats, strengths, ui, type Lang } from "../content";
 
 const sections = ["skills", "experience", "projects", "contact"] as const;
 const external = { target: "_blank", rel: "noopener noreferrer" };
@@ -249,7 +250,39 @@ export default function Portfolio({ lang }: { lang: Lang }) {
           </div>
         </section>
 
-        <section id="contact" className="py-16 sm:py-24">
+        <section id="recommendations" className="py-16 sm:py-24">
+          <div className="wrap">
+            <Heading title={ui.recommendations[lang]} text={ui.recommendationsText[lang]} />
+            <ul className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+              {recommendations.map((item) => (
+                <li key={item.linkedin} className="reveal">
+                  <article className="card flex h-full flex-col p-6">
+                    <p className="mb-6 leading-relaxed text-muted">{item.summary[lang]}</p>
+                    <div className="relative mt-auto flex items-center gap-4">
+                      <div className="min-w-0 flex-1">
+                        <h3 className="font-medium">{item.name}</h3>
+                        <p className="text-sm text-muted">{item.relation[lang]}, {item.year}</p>
+                      </div>
+                      <a href={item.linkedin} aria-label={`LinkedIn: ${item.name}`} title={`LinkedIn: ${item.name}`} className="grid size-11 shrink-0 place-items-center rounded-full border border-line transition duration-200 hover:-translate-y-0.5 hover:border-ink/40" {...external}>
+                        <Icon name="linkedin" />
+                      </a>
+                    </div>
+                  </article>
+                </li>
+              ))}
+            </ul>
+            <p className="mt-8 text-center">
+              <a href={`${contact.linkedin}/details/recommendations/`} className="button outlined" {...external}><Icon name="linkedin" className="size-4" />{ui.readOnLinkedin[lang]}</a>
+            </p>
+            <div className="mx-auto mt-14 max-w-[856px] rounded-2xl border border-line bg-card p-6 sm:p-8">
+              <h3 className="text-xl font-medium tracking-tight">{ui.writeTitle[lang]}</h3>
+              <p className="mb-6 mt-1 text-muted">{ui.writeText[lang]}</p>
+              <RecommendationForm lang={lang} />
+            </div>
+          </div>
+        </section>
+
+        <section id="contact" className="bg-band py-16 sm:py-24">
           <div className="wrap max-w-[920px]">
             <Heading title={ui.contactTitle[lang]} text={ui.contactText[lang]} />
             <div className="grid gap-5 md:grid-cols-2 md:gap-8">
