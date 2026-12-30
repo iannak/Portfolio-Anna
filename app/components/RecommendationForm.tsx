@@ -1,6 +1,7 @@
 "use client";
 
-import type { Lang } from "../content";
+import { useState } from "react";
+import { contact, type Lang } from "../content";
 import Icon from "./Icon";
 import { FORM_ACTION, fieldClass, useFormspree } from "./useFormspree";
 
@@ -15,6 +16,13 @@ const copy = {
     send: "Enviar recomendação",
     sending: "Enviando...",
     success: "Recomendação enviada, obrigada! Ela aparece aqui depois que eu ler.",
+    shareTitle: "Quer publicar também no LinkedIn?",
+    shareSteps: "Copie seu texto, abra meu perfil, clique em Mais e depois em Recomendar, e cole. É preciso que sejamos conexões de 1º grau.",
+    sentText: "Texto enviado",
+    copy: "Copiar meu texto",
+    copied: "Texto copiado",
+    copyFailed: "Não foi possível copiar. Selecione o texto acima e copie.",
+    open: "Abrir meu perfil no LinkedIn",
     error: "Não foi possível enviar. Tente de novo ou escreva para o e-mail desta página.",
   },
   en: {
@@ -27,13 +35,34 @@ const copy = {
     send: "Send recommendation",
     sending: "Sending...",
     success: "Recommendation sent, thank you! It will appear here after I read it.",
+    shareTitle: "Would you like to post it on LinkedIn too?",
+    shareSteps: "Copy your text, open my profile, click More and then Recommend, and paste it. We need to be 1st-degree connections.",
+    sentText: "Text you sent",
+    copy: "Copy my text",
+    copied: "Text copied",
+    copyFailed: "Could not copy. Select the text above and copy it.",
+    open: "Open my LinkedIn profile",
     error: "The recommendation could not be sent. Try again or write to the email address on this page.",
   },
 };
 
 export default function RecommendationForm({ lang }: { lang: Lang }) {
-  const { status, onSubmit } = useFormspree();
+  const [sentText, setSentText] = useState("");
+  const [copyState, setCopyState] = useState<"idle" | "copied" | "failed">("idle");
+  const { status, onSubmit } = useFormspree((data) => {
+    setSentText(String(data.get("message")));
+    setCopyState("idle");
+  });
   const t = copy[lang];
+
+  async function copyText() {
+    try {
+      await navigator.clipboard.writeText(sentText);
+      setCopyState("copied");
+    } catch {
+      setCopyState("failed");
+    }
+  }
 
   return (
     <form action={FORM_ACTION} method="POST" onSubmit={onSubmit} className="space-y-4 text-sm font-medium">
@@ -72,6 +101,24 @@ export default function RecommendationForm({ lang }: { lang: Lang }) {
         {status === "success" && t.success}
         {status === "error" && t.error}
       </p>
+      {status === "success" && (
+        <div className="rounded-xl border border-line bg-band p-5">
+          <h4 className="text-base">{t.shareTitle}</h4>
+          <p className="mt-1 text-[15px] font-normal leading-relaxed text-muted">{t.shareSteps}</p>
+          <textarea readOnly aria-label={t.sentText} value={sentText} rows={4} className={fieldClass} />
+          <div className="mt-4 flex flex-wrap gap-3">
+            <button type="button" onClick={copyText} className="button solid cursor-pointer">
+              <Icon name={copyState === "copied" ? "check" : "copy"} className="size-4" />
+              {copyState === "copied" ? t.copied : t.copy}
+            </button>
+            <a href={contact.linkedin} target="_blank" rel="noopener noreferrer" className="button outlined">
+              <Icon name="linkedin" className="size-4" />
+              {t.open}
+            </a>
+          </div>
+          <p role="status" className="mt-2 font-normal text-muted">{copyState === "failed" && t.copyFailed}</p>
+        </div>
+      )}
     </form>
   );
 }

@@ -70,6 +70,8 @@ export default function Portfolio({ lang }: { lang: Lang }) {
   const social: { icon: IconName; label: string; href: string }[] = [
     { icon: "github", label: "GitHub", href: contact.github },
     { icon: "linkedin", label: "LinkedIn", href: contact.linkedin },
+    { icon: "youtube", label: "YouTube", href: contact.youtube },
+    { icon: "x", label: "X (Twitter)", href: contact.x },
     { icon: "mail", label: ui.email[lang], href: `mailto:${contact.email}` },
   ];
 
