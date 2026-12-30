@@ -12,6 +12,8 @@ export const contact = {
   whatsapp: "https://wa.me/5541992410704",
   linkedin: "https://www.linkedin.com/in/annakarolinafranz",
   github: "https://github.com/iannak",
+  youtube: "https://www.youtube.com/@annagirltech",
+  x: "https://x.com/FranzKarols",
   resume: "/Anna_Karolina_Franz_Software_Engineer.pdf",
 };
 
