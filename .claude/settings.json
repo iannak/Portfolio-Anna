@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "permissions": {
+    "ask": [
+      "Bash(supabase *)",
+      "Bash(npx supabase *)",
+      "Bash(npx -y supabase *)",
+      "Bash(npx supabase@*)",
+      "Bash(npx -y supabase@*)",
+      "Bash(psql *)",
+      "PowerShell(supabase *)",
+      "PowerShell(npx supabase *)",
+      "PowerShell(npx -y supabase *)",
+      "PowerShell(npx supabase@*)",
+      "PowerShell(npx -y supabase@*)",
+      "PowerShell(psql *)",
+      "mcp__supabase",
+      "Read(.env*)"
+    ]
+  }
+}
