@@ -3,7 +3,8 @@
 import { useState } from "react";
 import { contact, type Lang } from "../content";
 import Icon from "./Icon";
-import { FORM_ACTION, fieldClass, useFormspree } from "./useFormspree";
+import { saveRecommendation } from "../supabase";
+import { FORM_ACTION, fieldClass, sendToFormspree, useForm } from "./useForm";
 
 const copy = {
   pt: {
@@ -46,10 +47,20 @@ const copy = {
   },
 };
 
+/** Salva no banco e avisa por e-mail. Se o banco falhar, o texto completo vai por e-mail para não se perder. */
+async function send(data: FormData) {
+  if (!(await saveRecommendation(data))) return sendToFormspree(data);
+  const notice = new FormData();
+  notice.set("_subject", "Nova recomendação para o portfólio");
+  notice.set("message", `${data.get("name")} enviou uma recomendação. Para aprovar: ${window.location.origin}/admin`);
+  void sendToFormspree(notice);
+  return true;
+}
+
 export default function RecommendationForm({ lang }: { lang: Lang }) {
   const [sentText, setSentText] = useState("");
   const [copyState, setCopyState] = useState<"idle" | "copied" | "failed">("idle");
-  const { status, onSubmit } = useFormspree((data) => {
+  const { status, onSubmit } = useForm(send, (data) => {
     setSentText(String(data.get("message")));
     setCopyState("idle");
   });

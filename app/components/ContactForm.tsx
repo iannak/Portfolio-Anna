@@ -2,7 +2,7 @@
 
 import type { Lang } from "../content";
 import Icon from "./Icon";
-import { FORM_ACTION, fieldClass, useFormspree } from "./useFormspree";
+import { FORM_ACTION, fieldClass, sendToFormspree, useForm } from "./useForm";
 
 const copy = {
   pt: {
@@ -28,7 +28,7 @@ const copy = {
 };
 
 export default function ContactForm({ lang }: { lang: Lang }) {
-  const { status, onSubmit } = useFormspree();
+  const { status, onSubmit } = useForm(sendToFormspree);
   const t = copy[lang];
 
   return (

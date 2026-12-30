@@ -46,6 +46,7 @@ export const ui = {
   projects: { pt: "Projetos", en: "Projects" },
   recommendations: { pt: "Recomendações", en: "Recommendations" },
   recommendationsText: { pt: "Resumo do que colegas e lideranças escreveram sobre mim no LinkedIn.", en: "A summary of what colleagues and managers wrote about me on LinkedIn." },
+  recommendationsMixed: { pt: "Resumos do que escreveram sobre mim no LinkedIn e, entre aspas, textos enviados por aqui.", en: "Summaries of what people wrote about me on LinkedIn and, in quotes, texts sent through this page." },
   readOnLinkedin: { pt: "Ler os textos completos no LinkedIn", en: "Read the full texts on LinkedIn" },
   writeTitle: { pt: "Já trabalhou comigo? Deixe sua recomendação", en: "Have we worked together? Leave a recommendation" },
   writeText: { pt: "Eu leio cada texto antes de publicar aqui.", en: "I read every text before publishing it here." },

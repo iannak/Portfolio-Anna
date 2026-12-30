@@ -34,3 +34,26 @@ You can check out [the Next.js GitHub repository](https://github.com/vercel/next
 The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+
+## Recomendações (Supabase)
+
+O formulário de recomendações salva no Supabase como pendente. A aprovação é feita em `/admin`.
+
+1. Crie um projeto no Supabase e execute `supabase/recommendations.sql` no SQL Editor.
+2. Em Authentication, crie o seu usuário com e-mail e senha.
+3. Autorize esse usuário no SQL Editor, trocando o e-mail:
+
+```sql
+insert into public.admins (user_id) select id from auth.users where email = 'voce@exemplo.com';
+```
+
+4. Defina as variáveis em `.env.local` e na Vercel, e publique de novo:
+
+```bash
+NEXT_PUBLIC_SUPABASE_URL=https://SEU-PROJETO.supabase.co
+NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=sb_publishable_...
+```
+
+Use a chave publicável. A chave secreta (`service_role` ou `sb_secret_...`) ignora as regras de acesso e nunca deve entrar no site.
+
+Sem essas variáveis, o formulário envia tudo por e-mail pelo Formspree.

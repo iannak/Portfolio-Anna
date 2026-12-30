@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import ContactForm from "./ContactForm";
+import { getApproved } from "../supabase";
 import Effects from "./Effects";
 import Flag from "./Flag";
 import Icon, { type IconName } from "./Icon";
@@ -66,7 +67,33 @@ function ContactCard({ icon, title, children }: { icon: IconName; title: string;
   );
 }
 
-export default function Portfolio({ lang }: { lang: Lang }) {
+function RecommendationCard({ text, name, detail, linkedin, quote }: { text: string; name: string; detail: string; linkedin: string | null; quote?: boolean }) {
+  return (
+    <li className="reveal">
+      <article className="card flex h-full flex-col p-6">
+        {quote ? (
+          <blockquote className="mb-6 whitespace-pre-line break-words leading-relaxed text-muted">“{text}”</blockquote>
+        ) : (
+          <p className="mb-6 leading-relaxed text-muted">{text}</p>
+        )}
+        <div className="relative mt-auto flex items-center gap-4">
+          <div className="min-w-0 flex-1 break-words">
+            <h3 className="font-medium">{name}</h3>
+            <p className="text-sm text-muted">{detail}</p>
+          </div>
+          {linkedin && (
+            <a href={linkedin} aria-label={`LinkedIn: ${name}`} title={`LinkedIn: ${name}`} className="grid size-11 shrink-0 place-items-center rounded-full border border-line transition duration-200 hover:-translate-y-0.5 hover:border-ink/40" {...external}>
+              <Icon name="linkedin" />
+            </a>
+          )}
+        </div>
+      </article>
+    </li>
+  );
+}
+
+export default async function Portfolio({ lang }: { lang: Lang }) {
+  const received = await getApproved();
   const social: { icon: IconName; label: string; href: string }[] = [
     { icon: "github", label: "GitHub", href: contact.github },
     { icon: "linkedin", label: "LinkedIn", href: contact.linkedin },
@@ -254,23 +281,13 @@ export default function Portfolio({ lang }: { lang: Lang }) {
 
         <section id="recommendations" className="py-16 sm:py-24">
           <div className="wrap">
-            <Heading title={ui.recommendations[lang]} text={ui.recommendationsText[lang]} />
+            <Heading title={ui.recommendations[lang]} text={received.length ? ui.recommendationsMixed[lang] : ui.recommendationsText[lang]} />
             <ul className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
               {recommendations.map((item) => (
-                <li key={item.linkedin} className="reveal">
-                  <article className="card flex h-full flex-col p-6">
-                    <p className="mb-6 leading-relaxed text-muted">{item.summary[lang]}</p>
-                    <div className="relative mt-auto flex items-center gap-4">
-                      <div className="min-w-0 flex-1">
-                        <h3 className="font-medium">{item.name}</h3>
-                        <p className="text-sm text-muted">{item.relation[lang]}, {item.year}</p>
-                      </div>
-                      <a href={item.linkedin} aria-label={`LinkedIn: ${item.name}`} title={`LinkedIn: ${item.name}`} className="grid size-11 shrink-0 place-items-center rounded-full border border-line transition duration-200 hover:-translate-y-0.5 hover:border-ink/40" {...external}>
-                        <Icon name="linkedin" />
-                      </a>
-                    </div>
-                  </article>
-                </li>
+                <RecommendationCard key={item.linkedin} text={item.summary[lang]} name={item.name} detail={`${item.relation[lang]}, ${item.year}`} linkedin={item.linkedin} />
+              ))}
+              {received.map((item) => (
+                <RecommendationCard key={item.id} text={item.message} name={item.name} detail={`${item.relation}, ${item.created_at.slice(0, 4)}`} linkedin={item.linkedin} quote />
               ))}
             </ul>
             <p className="mt-8 text-center">
